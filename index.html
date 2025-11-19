@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Дашборд продаж — тестовое задание</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <!-- Шапка таблицы -->
+      <header class="card__header">
+        <table class="metrics-table metrics-table--header">
+          <thead>
+            <tr>
+              <th class="col-indicator">Показатель</th>
+              <th class="col-current">Текущий день</th>
+              <th class="col-previous">Вчера</th>
+              <th class="col-weekday">Этот день недели</th>
+            </tr>
+          </thead>
+        </table>
+      </header>
+
+      <!-- Состояния загрузки/ошибки -->
+      <div id="loadingState" class="state state--loading">
+        Загрузка данных…
+      </div>
+      <div id="errorState" class="state state--error" hidden>
+        Ошибка загрузки данных. Попробуйте обновить страницу.
+      </div>
+
+      <!-- Строка с выручкой -->
+      <section class="card__summary" id="summarySection" hidden>
+        <table class="metrics-table metrics-table--summary">
+          <tbody id="summaryRow"></tbody>
+        </table>
+      </section>
+
+      <!-- График на всю ширину -->
+      <section class="card__chart" id="chartSection" hidden>
+        <div class="chart__title" id="chartTitle"></div>
+        <div class="chart__canvas-wrapper">
+          <canvas id="metricChart"></canvas>
+        </div>
+      </section>
+
+      <!-- Остальные строки таблицы -->
+      <section class="card__table-wrapper" id="tableSection" hidden>
+        <table class="metrics-table metrics-table--body">
+          <tbody id="metricsBody"></tbody>
+        </table>
+      </section>
+    </section>
+  </main>
+
+  <!-- Шаблон строки таблицы -->
+  <template id="metric-row-template">
+    <tr class="metrics-row">
+      <td class="metrics-row__name"></td>
+      <td class="metrics-row__current metrics-cell--number"></td>
+      <td class="metrics-row__previous metrics-cell--number">
+        <span class="metrics-row__previous-value"></span>
+        <span class="metrics-row__diff"></span>
+      </td>
+      <td class="metrics-row__weekday metrics-cell--number"></td>
+    </tr>
+  </template>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <!-- Скрипт приложения -->
+  <script src="app.js"></script>
+</body>
+</html>
